@@ -1,7 +1,6 @@
 name: Engineering assignment
 description: Track an assignment from brief through design, implementation, and review
 title: "[Assignment] "
-labels: ["assignment"]
 body:
   - type: markdown
     attributes:
