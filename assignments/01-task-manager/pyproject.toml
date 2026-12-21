@@ -21,3 +21,6 @@ module-name = "_001_task_manager"
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
+
+[tool.fastapi]
+entrypoint = 'src.main:app'
