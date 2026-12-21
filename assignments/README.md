@@ -1,9 +1,9 @@
 # Assignments
 
-Assignments are intentionally problem-first. The learner is responsible for discovering the architecture and implementation.
+Problem first. You discover the design and implementation. No reference solutions.
 
-| ID | Name | Focus | Status |
+| ID | Assignment | Focus | Status |
 |---|---|---|---|
-| 001 | Reliable Webhook Delivery Service | FastAPI, async, Pydantic, persistence, retries, idempotency, testing | Ready |
+| 001 | [Reliable Webhook Delivery Service](001-reliable-webhook-delivery.md) | FastAPI, async, Pydantic, PostgreSQL, retries, idempotency, testing | Ready |
 
-Do not add a reference implementation to this directory. Store learner-authored design artifacts under `docs/design/` and implementation in the learner's feature branch.
+Put your design under `docs/design/` and your implementation on your feature branch. The mentor reviews; it doesn't do your homework.
