@@ -30,6 +30,9 @@ Less course-hoarding. More building, breaking, testing, and explaining systems.
 
 ## Start here
 
+- [Learner context](MENTOR_CONTEXT.md)
+- [Current session handoff](SESSION_HANDOFF.md)
+
 - [Assignment 001 — Reliable Webhook Delivery Service](https://github.com/onkarnik-personal/ai-engineering-lab/issues/1)
 - [Mentor rules](AGENTS.md)
 - [Skill matrix](progress/skill-matrix.md)
