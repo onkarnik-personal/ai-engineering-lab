@@ -1,113 +1,113 @@
 # Assignment 001 — Reliable Webhook Delivery Service
 
-**Difficulty:** Beginner to intermediate  
-**Estimated effort:** 4–6 focused days  
-**Primary focus:** Python backend engineering, API design, asynchronous work, persistence, reliability, and testing
+**Level:** Beginner → intermediate  
+**Effort:** 4–6 focused days  
+**Focus:** Python, FastAPI, async, Pydantic, persistence, reliability, testing
 
-## Business context
+## The problem
 
-You are building a backend service for a SaaS platform that needs to notify customer-owned systems when important events occur.
+A SaaS platform needs to notify customer-owned systems when events occur: `order.created`, `payment.completed`, `shipment.dispatched`, and similar.
 
-Customers want to receive events such as `order.created`, `payment.completed`, or `shipment.dispatched` at HTTPS endpoints they control. Their systems are outside your control: they may be slow, temporarily unavailable, misconfigured, or return errors.
+Customers register HTTPS endpoints. Those endpoints are outside your control: they can be slow, unavailable, misconfigured, or return errors.
 
-The platform needs a dependable way to manage subscriptions, dispatch events, record delivery history, and recover from temporary failures.
-
-Your task is to design and implement this service.
+Build a service that manages subscriptions, dispatches events, records delivery history, and recovers from temporary failures.
 
 ## Users
 
-- **Platform operator:** publishes business events that should be delivered to interested customers.
-- **Customer developer:** registers and manages destination endpoints and inspects delivery outcomes.
-- **Receiving system:** an external service that accepts webhook requests.
+- **Platform operator:** publishes events.
+- **Customer developer:** manages endpoints and checks delivery outcomes.
+- **Receiving system:** accepts webhook requests.
 
 ## Functional requirements
 
-1. A customer can register a destination URL and choose one or more event types to receive.
-2. A customer can view, update, enable, disable, and remove their webhook subscriptions.
-3. The platform can publish an event with an event type, unique event identifier, creation time, and structured payload.
-4. Active subscriptions that match an event type must receive a delivery attempt.
-5. The service must retain a history of delivery attempts, including when an attempt occurred and the outcome returned by the receiving system.
-6. A successful HTTP response from the receiving system is recorded as a successful delivery.
-7. Temporary delivery failures must be retried according to a bounded retry policy. The retry policy must not retry forever.
-8. A delivery that exhausts its retry allowance must remain visible as failed, with enough information to investigate it.
-9. A customer can inspect the status and attempt history of deliveries associated with their subscriptions.
-10. The service must provide a way to identify a delivery consistently across its attempts so that a receiving system can recognize repeat attempts.
-11. The receiving system must be able to verify that a webhook request was sent by this service and that the request has not been tampered with.
-12. One slow or unavailable receiving endpoint must not prevent unrelated customers' deliveries from making progress.
+1. Customers can register destination URLs and subscribe to event types.
+2. Customers can view, update, enable, disable, and remove subscriptions.
+3. The platform can publish events with a type, unique ID, timestamp, and structured payload.
+4. Matching active subscriptions receive delivery attempts.
+5. Every attempt and its outcome are recorded.
+6. Successful responses are recorded as successful deliveries.
+7. Temporary failures are retried under a bounded policy. No infinite retries.
+8. Exhausted deliveries remain visible as failed, with useful diagnostic information.
+9. Customers can inspect delivery status and attempt history for their subscriptions.
+10. A stable delivery identifier lets receivers recognize repeated attempts.
+11. Receivers can verify request authenticity and integrity.
+12. One slow or unavailable destination must not stall unrelated customers' deliveries.
 
 ## Non-functional requirements
 
-- **Reliability:** temporary downstream failures must not silently lose accepted events.
-- **Bounded resource use:** slow destinations must not hold application resources indefinitely.
-- **Concurrency:** multiple events and destinations must be processed safely under concurrent load.
-- **Data integrity:** delivery and attempt history must remain consistent when failures occur.
-- **Security:** customers must not be able to access another customer's subscriptions or delivery history.
-- **Destination safety:** protect the service from unsafe destination URLs and unintended access to internal network resources.
-- **Observability:** operators should be able to understand delivery volume, failures, retry activity, and processing delays.
-- **Maintainability:** separate business responsibilities clearly and make important behavior testable.
-- **Configuration:** secrets and environment-specific configuration must not be committed to source control.
+- **Reliability:** accepted events must not silently disappear during temporary failures.
+- **Resource limits:** slow destinations must not hold resources indefinitely.
+- **Concurrency:** concurrent events and deliveries must not corrupt state.
+- **Data integrity:** delivery and attempt history must remain consistent.
+- **Isolation:** customers must never access another customer's data.
+- **Destination safety:** prevent unsafe URLs and access to internal network resources.
+- **Observability:** expose delivery volume, failures, retries, and processing delays.
+- **Maintainability:** keep responsibilities testable and understandable.
+- **Configuration:** never commit secrets or environment-specific credentials.
 
 ## Constraints
 
-- Implement the backend in Python.
-- Use FastAPI for the HTTP API.
-- Use Pydantic v2 for request and response validation.
-- Use PostgreSQL for persistent data.
-- Use automated tests.
-- The implementation must support asynchronous request handling and concurrent delivery processing.
-- Do not build a frontend; API documentation is sufficient.
-- Use synthetic event payloads and test endpoints only. Never send real customer data.
+- Python backend.
+- FastAPI for the HTTP API.
+- Pydantic v2 for validation and serialization.
+- PostgreSQL for persistence.
+- Automated tests are required.
+- Support async request handling and concurrent delivery processing.
+- No frontend required; API documentation is enough.
+- Use synthetic payloads and test endpoints only.
 
-You may choose supporting libraries and internal design, but document the important trade-offs.
+Choose your supporting libraries and internal design. Record the trade-offs. Framework choice is not architecture.
 
 ## Acceptance criteria
 
-The assignment is complete when:
+The service is complete when:
 
-- A customer can manage subscriptions for multiple event types.
-- Publishing an event results in delivery to the correct active subscriptions.
-- Delivery attempts and their outcomes can be inspected later.
-- Temporary failures are retried within a bounded policy; exhausted deliveries are visible as failed.
-- Duplicate attempts can be recognized by a stable delivery identifier.
-- A receiver can verify request authenticity and integrity.
-- Concurrent delivery activity does not cause cross-customer data exposure or corrupt delivery history.
-- Slow and failing destinations are handled without indefinitely blocking unrelated work.
-- Automated tests cover normal behavior, validation errors, authorization boundaries, concurrency-sensitive behavior, and downstream failure cases.
-- The service can be run locally from documented setup instructions.
-- The design and implementation trade-offs are documented.
+- Customers can manage subscriptions for multiple event types.
+- Events reach the correct active subscriptions.
+- Delivery attempts and outcomes are inspectable.
+- Temporary failures retry within a bounded policy; exhausted deliveries are visible.
+- Repeated attempts share a stable delivery identifier.
+- Receivers can verify authenticity and integrity.
+- Concurrency does not expose another customer's data or corrupt history.
+- Slow/failing destinations do not block unrelated work indefinitely.
+- Tests cover happy paths, validation, authorization, concurrency-sensitive behavior, and downstream failures.
+- The service runs locally using documented steps.
+- Key design and implementation trade-offs are documented.
 
-## Your submission gates
+## Submission gates
 
-### Gate 1 — Design (before implementation)
+### 1. Design — before coding
 
-Create and submit your own design artifacts under `docs/design/001/`:
+Create your own artifacts under `docs/design/001/`:
 
-- System context and component views.
-- At least one sequence diagram for event publication and delivery.
-- Data model / ER diagram.
+- System context and component diagrams.
+- A sequence diagram covering successful delivery and failure.
+- ERD / data model.
 - Proposed API contract.
-- At least two Architecture Decision Records covering meaningful trade-offs.
-- A short security and failure-mode analysis.
+- At least two ADRs.
+- Short security and failure-mode analysis.
 
-Open a draft pull request containing only the design artifacts, or link them in this assignment issue. Request mentor review before writing application code.
+Open a **draft PR with design artifacts only** (or link them in [Issue #1](https://github.com/onkarnik-personal/ai-engineering-lab/issues/1)). Get design approval before implementing.
 
-### Gate 2 — Implementation
+### 2. Implementation
 
-After design approval, implement the service on your assignment branch. Include tests, setup instructions, and relevant operational notes.
+After approval, implement on your assignment branch. Include tests, setup instructions, and operational notes.
 
-### Gate 3 — Pull request review
+### 3. PR review
 
-Open a pull request using the repository template. Be prepared to explain:
+Open a PR using the template. Be ready to explain:
 
-- How concurrent work is coordinated safely.
-- How retries interact with duplicate delivery.
+- How concurrency is coordinated.
+- How retries and duplicate deliveries interact.
 - How failure states are represented.
 - How customer isolation is enforced.
-- How the service behaves when a receiver is slow or unavailable.
-- What the system guarantees, and what it cannot guarantee.
+- What happens when a receiver is slow or unavailable.
+- What the system guarantees—and what it doesn't.
 
-## What is deliberately left to you
+## What you decide
 
-This brief does not prescribe your endpoint layout, database schema, internal component boundaries, scheduling mechanism, queue implementation, or exact retry algorithm. Make those decisions, explain them, and defend the trade-offs during design review.
+The brief deliberately leaves endpoint layout, schema, component boundaries, scheduling, queue design, and retry algorithm to you.
 
-**Do not begin implementation until the design gate is approved.**
+Make the calls. Document the trade-offs. Defend them in review.
+
+**No implementation until the design gate is approved.**
