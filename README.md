@@ -32,7 +32,7 @@ Every assignment follows the same engineering loop:
 
 ## Current assignment
 
-- [ ] [Assignment 001 — Reliable Webhook Delivery Service](../../issues/1)
+- [ ] [Assignment 001 — Reliable Webhook Delivery Service](https://github.com/onkarnik-personal/ai-engineering-lab/issues/1)
 
 Start with the problem brief. Do not begin coding before your design has been reviewed.
 
