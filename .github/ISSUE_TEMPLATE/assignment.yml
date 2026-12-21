@@ -1,0 +1,55 @@
+name: Engineering assignment
+description: Track an assignment from brief through design, implementation, and review
+title: "[Assignment] "
+labels: ["assignment"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use one issue per assignment. Keep the brief and progress visible here.
+  - type: input
+    id: assignment_id
+    attributes:
+      label: Assignment ID
+      placeholder: "001"
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Current stage
+      options:
+        - Brief received
+        - Requirements clarification
+        - Design in progress
+        - Design review
+        - Implementation
+        - Pull request review
+        - Retrospective
+        - Completed
+    validations:
+      required: true
+  - type: textarea
+    id: design_artifacts
+    attributes:
+      label: Design artifact links
+      description: Link UML, ERD, API contract, ADRs, and other design documents.
+  - type: input
+    id: branch
+    attributes:
+      label: Working branch
+      placeholder: "assignment/001-short-description"
+  - type: input
+    id: pull_request
+    attributes:
+      label: Pull request
+      placeholder: "https://github.com/owner/repo/pull/..."
+  - type: textarea
+    id: blockers
+    attributes:
+      label: Questions and blockers
+  - type: textarea
+    id: retrospective
+    attributes:
+      label: Retrospective
+      description: What did you learn? What would you change next time?
