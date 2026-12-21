@@ -1,0 +1,2 @@
+class DuplicateExeption(Exception):
+    pass
