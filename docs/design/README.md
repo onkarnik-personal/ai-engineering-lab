@@ -1,13 +1,12 @@
 # Design Artifacts
 
-Store learner-authored design artifacts here, grouped by assignment.
+Store your designs here, grouped by assignment.
 
-Suggested artifacts (as applicable):
-- System context and container diagrams.
-- Component and sequence diagrams.
-- Entity relationship diagrams.
-- API contracts (for example, OpenAPI documents).
-- Architecture Decision Records.
-- Threat model and trust-boundary notes.
+Useful artifacts:
+- Context, component, and sequence diagrams.
+- ERD / data model.
+- API contract.
+- Architecture Decision Records (ADRs).
+- Threat model and trust boundaries.
 
-The mentor reviews these artifacts but should not author the initial design for the learner.
+You create the first draft. The mentor reviews it; no pre-cooked architecture.
