@@ -1,11 +1,11 @@
 name: Engineering assignment
-description: Track an assignment from brief through design, implementation, and review
+description: Track an assignment from brief to review
 title: "[Assignment] "
 body:
   - type: markdown
     attributes:
       value: |
-        Use one issue per assignment. Keep the brief and progress visible here.
+        One issue per assignment. Keep links and progress here.
   - type: input
     id: assignment_id
     attributes:
@@ -19,11 +19,11 @@ body:
       label: Current stage
       options:
         - Brief received
-        - Requirements clarification
-        - Design in progress
+        - Clarifying requirements
+        - Designing
         - Design review
-        - Implementation
-        - Pull request review
+        - Implementing
+        - PR review
         - Retrospective
         - Completed
     validations:
@@ -31,8 +31,8 @@ body:
   - type: textarea
     id: design_artifacts
     attributes:
-      label: Design artifact links
-      description: Link UML, ERD, API contract, ADRs, and other design documents.
+      label: Design links
+      description: UML, ERD, API contract, ADRs, etc.
   - type: input
     id: branch
     attributes:
@@ -46,9 +46,9 @@ body:
   - type: textarea
     id: blockers
     attributes:
-      label: Questions and blockers
+      label: Questions / blockers
   - type: textarea
     id: retrospective
     attributes:
       label: Retrospective
-      description: What did you learn? What would you change next time?
+      description: What clicked? What broke? What will you change next time?
