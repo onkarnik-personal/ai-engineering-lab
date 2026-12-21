@@ -1,10 +1,11 @@
 from pydantic import BaseModel, field_validator
-from typing import Optional
+from datetime import datetime
 
 class AddTask(BaseModel):
     id: int
     task_name: str
     task_content: str
+    time_stamp: datetime = datetime.now()
 
 class TaskById(BaseModel):
     id: int
@@ -12,6 +13,7 @@ class TaskById(BaseModel):
 class UpdateTask(BaseModel):
     task_name: str | None = None
     task_content: str | None = None
+    time_stamp: datetime = datetime.now()
 
     @field_validator("task_name", "task_content")
     @staticmethod
